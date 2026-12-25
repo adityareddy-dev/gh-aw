@@ -261,7 +261,7 @@ test("matches the SDK for opt-in GenAI spans and metrics with the current schema
           name: "gen_ai.invoke_agent.duration",
           type: "histogram",
           value: 12.5,
-          buckets: [0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 6.4, 12.8, 25.6, 51.2, 102.4, 204.8, 409.6, 900, 1800, 3600, 7200, 14400, 43200, 86400],
+          buckets: [0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60, 120, 300, 600, 1800, 3600, 7200, 21600, 43200, 86400],
           unit: "s",
           attributes,
           ...timing,
@@ -274,7 +274,7 @@ test("matches the SDK for opt-in GenAI spans and metrics with the current schema
     const decodedMetrics = fromProtoJson(ExportMetricsServiceRequest.toObject(ExportMetricsServiceRequest.decode(actualMetrics), { longs: String, bytes: String })).resourceMetrics[0];
     assert.equal(decodedMetrics.scopeMetrics[0].schemaUrl, "https://opentelemetry.io/schemas/1.45.0");
     assert.equal(decodedMetrics.scopeMetrics[0].metrics[0].sum.isMonotonic, true);
-    assert.equal(decodedMetrics.scopeMetrics[0].metrics[1].histogram.dataPoints[0].explicitBounds.length, 20);
+    assert.equal(decodedMetrics.scopeMetrics[0].metrics[1].histogram.dataPoints[0].explicitBounds.length, 18);
   } finally {
     if (previousOptIn === undefined) delete process.env.OTEL_SEMCONV_STABILITY_OPT_IN;
     else process.env.OTEL_SEMCONV_STABILITY_OPT_IN = previousOptIn;
