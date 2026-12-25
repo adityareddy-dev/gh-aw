@@ -205,7 +205,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: open-telemetry/semantic-conventions-conformance
-          ref: a4321907b3768c468966538a459130ac6b095bdc
+          ref: 7b1cf7b63883ce6fef693fce0ad70a393bf9151b
           path: semantic-conventions-conformance
           persist-credentials: false
       - name: Move conformance checkout to runner temp
@@ -216,9 +216,9 @@ jobs:
           asset=weaver-x86_64-unknown-linux-gnu.tar.xz
           # runner-guard:ignore RGS-018 -- SHA-256 checked before extraction.
           curl --fail --location --retry 3 --retry-all-errors --retry-max-time 60 --proto '=https' --tlsv1.2 \
-            "https://github.com/open-telemetry/weaver/releases/download/v0.28.0/$asset" \
+            "https://github.com/open-telemetry/weaver/releases/download/v0.30.0/$asset" \
             --output "$RUNNER_TEMP/$asset"
-          printf '%s  %s\n' '9878e2d56ad82ae441b0b527377a4f6001ae19f4af362fb0a4d951884f59ab61' "$RUNNER_TEMP/$asset" | sha256sum --check --strict
+          printf '%s  %s\n' '2df1261d2418029ca881d90eb1409a1d187d0f807b0b5f2ca8569c7ff5eb7791' "$RUNNER_TEMP/$asset" | sha256sum --check --strict
           tar -xJf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/weaver"
           weaver_binary="$(find "$RUNNER_TEMP/weaver" -type f -name weaver -print -quit)"
           test -n "$weaver_binary"

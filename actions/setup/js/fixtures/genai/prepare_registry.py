@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 from opentelemetry.conformance import provision
 
-GENAI_REF = "e6658f14c9d9ea0760825f029cb82e7673f48fab"
+GENAI_REF = "b0f9a325d386ea015f91477c3262219721273489"
 
 
 def prepare(output: Path) -> None:

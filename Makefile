@@ -1291,7 +1291,7 @@ OTEL_CONFORMANCE_REPORT_DIR ?= $(if $(TMPDIR),$(TMPDIR),/tmp)/gh-aw-otel-conform
 .PHONY: validate-otel-conformance
 validate-otel-conformance:
 	@command -v otel-conformance >/dev/null || { echo "otel-conformance is required; install the pinned conformance runner packages"; exit 1; }
-	@command -v weaver >/dev/null || { echo "Weaver v0.28.0 is required; install it before running conformance"; exit 1; }
+	@command -v weaver >/dev/null || { echo "Weaver v0.30.0 is required; install it before running conformance"; exit 1; }
 	@mkdir -p "$(OTEL_CONFORMANCE_REPORT_DIR)"
 	@python actions/setup/js/fixtures/genai/prepare_registry.py "$(OTEL_CONFORMANCE_REPORT_DIR)/registry"
 	@python actions/setup/js/scripts/genai_registry.test.py "$(OTEL_CONFORMANCE_REPORT_DIR)/registry"

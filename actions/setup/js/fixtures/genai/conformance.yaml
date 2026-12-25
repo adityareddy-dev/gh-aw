@@ -86,6 +86,9 @@ scenarios:
         reason: Compatibility mode retains the shipped instrumentation scope.
       - id: genai_span_name_format
         reason: Compatibility mode retains the shipped gh-aw agent span name.
+      - id: genai_span_kind_unexpected
+        context: { kind: internal, operation: chat }
+        reason: Compatibility mode retains the chat operation name on the internal conclusion span.
       - id: genai_expected_attribute_missing
         reason: Compatibility mode retains the shipped client span attributes.
       - id: missing_attribute
@@ -98,34 +101,33 @@ scenarios:
       - id: deprecated
         context:
           attribute_key: deployment.environment
-          deprecation_reason: renamed
-          deprecation_note: Replaced by `deployment.environment.name`.
+          deprecated: { reason: renamed, renamed_to: deployment.environment.name }
         reason: Compatibility mode retains the shipped resource alias (§8.1).
       - id: deprecated
         context:
           attribute_key: gen_ai.system
-          deprecation_reason: uncategorized
-          deprecation_note: |
-            Replaced by `gen_ai.provider.name`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).
+          deprecated:
+            reason: uncategorized
+            note: |
+              Replaced by `gen_ai.provider.name`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).
         reason: Compatibility mode retains the shipped provider alias (§6.7.1).
       - id: deprecated
         context:
           attribute_key: gen_ai.workflow.name
-          deprecation_reason: uncategorized
-          deprecation_note: &moved_to_genai |
-            Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).
+          deprecated: &moved_to_genai
+            reason: uncategorized
+            note: |
+              Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).
         reason: Compatibility mode retains the shipped agent-name alias (§6.7.1).
       - id: deprecated
         context:
           attribute_key: gen_ai.usage.cache_creation.input_tokens
-          deprecation_reason: uncategorized
-          deprecation_note: *moved_to_genai
+          deprecated: *moved_to_genai
         reason: Compatibility mode retains the shipped cache-write alias (§6.7.1).
       - id: deprecated
         context:
           attribute_key: gen_ai.token.type
-          deprecation_reason: uncategorized
-          deprecation_note: *moved_to_genai
+          deprecated: *moved_to_genai
         reason: Compatibility mode retains the shipped token metric dimension (§6.7.1).
     spans:
       - match:

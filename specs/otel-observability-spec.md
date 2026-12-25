@@ -1497,7 +1497,7 @@ context is added to outcome spans or links.
   https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-token-metrics.md
 - **[MCP Semantic Conventions]** OpenTelemetry GenAI SIG. *Semantic conventions for Model Context Protocol*. https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md
 
-This version follows semantic-conventions-genai at commit `e6658f1` (2026-11-06),
+This version follows semantic-conventions-genai at commit `b0f9a32` (2026-12-21),
 which has no release tag, and semantic-conventions v1.45.0.
 
 ### 18.2 Informative References
@@ -1531,6 +1531,7 @@ which has no release tag, and semantic-conventions v1.45.0.
 - **Corrected**: OTLP endpoint and header exclusion from AWF sandboxes depends on the effective AWF version supporting `--exclude-env` (v0.25.3+); older pins may inherit those variables. Copilot CLI direct export remains conditional on CLI telemetry and endpoint availability and is not guaranteed (§14.3).
 - **Breaking**: GenAI mode is the default (§6.7). Built-in agent spans are `invoke_agent <gen_ai.agent.name>` (`INTERNAL`, sibling of the conclusion span), `gen_ai.usage.input_tokens` includes cache tokens, scope `schemaUrl` is set, and compatibility-only names and metrics are no longer emitted unless `OTEL_SEMCONV_STABILITY_OPT_IN` contains `gen_ai_compat`. `gen_ai_v1` and `gen_ai_latest_experimental` remain accepted; `gen_ai_latest_experimental` was previously ignored, so workflows that set only that value also change. Supersedes the version 0.8.0 default-change schedule, including its precondition that semantic-conventions-genai publish a release (§18.1 still pins a commit). §2.3 records this as the only exception to the additive rule, and sections now name GenAI mode and compatibility mode instead of "with/without the opt-in".
 - **Changed**: `gen_ai.invoke_agent.duration` uses OpenTelemetry's current 18 bucket boundaries (§11.2).
+- **Changed**: The spec follows semantic-conventions-genai at `b0f9a32` (§18.1).
 - **Changed**: Renamed routing-learning attributes to adaptive routing attributes and removed the redundant mode attribute and observe values (§10.3.2).
 - **Added**: Model-selection provenance and bounded routing attributes on the agent job conclusion span (§10.3.2), with protected AWF evidence, fail-closed omission, and no metric or cross-span projection.
 - **Added**: T-OT-022 conformance coverage for protected evidence, trusted prepare outputs, conclusion-only emission, invalid-value omission, and exclusion from metrics and other spans.
